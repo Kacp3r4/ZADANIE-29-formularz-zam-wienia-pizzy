@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Formularz zamówienia</title>
+</head>
+<body>
+
+    <h1>Zamów pizzę</h1>
+
+    <form>
+        <label for="rozmiar">Rozmiar pizzy:</label>
+        <select id="rozmiar">
+            <option value="15">Mała – 15 zł</option>
+            <option value="25">Średnia – 25 zł</option>
+            <option value="35">Duża – 35 zł</option>
+        </select>
+        <br><br>
+
+        <label>Dodatki:</label><br>
+        <input type="checkbox" class="dodatek" value="5"> Ser (+5 zł)<br>
+        <input type="checkbox" class="dodatek" value="4"> Pieczarki (+4 zł)<br>
+        <input type="checkbox" class="dodatek" value="6"> Szynka (+6 zł)<br>
+        <input type="checkbox" class="dodatek" value="3"> Oliwki (+3 zł)<br>
+        <br>
+
+        <label for="ilosc">Ilość pizz:</label>
+        <input type="number" id="ilosc" value="1">
+        <br><br>
+
+        <label for="adres">Adres dostawy:</label>
+        <input type="text" id="adres">
+        <br><br>
+
+        <button type="button" onclick="obliczZamowienie()">Zamów</button>
+    </form>
+
+    <div id="podsumowanie" style="margin-top: 20px;"></div>
+
+    <script>
+        function obliczZamowienie() {
+            const cenaPizzy = parseInt(document.getElementById('rozmiar').value);
+            const ilosc = parseInt(document.getElementById('ilosc').value);
+            const adres = document.getElementById('adres').value.trim();
+            const podsumowanie = document.getElementById('podsumowanie');
+
+            
+            if (isNaN(ilosc) || ilosc <= 0) {
+                podsumowanie.innerText = "Błąd: Ilość pizz musi być większa od 0.";
+                return;
+            }
+
+            if (adres === "") {
+                podsumowanie.innerText = "Błąd: Adres nie może być pusty.";
+                return;
+            }
+
+           
+            let cenaDodatkow = 0;
+            const checkboxy = document.querySelectorAll('.dodatek');
+            
+            checkboxy.forEach(box => {
+                if (box.checked) {
+                    cenaDodatkow += parseInt(box.value);
+                }
+            });
+
+         
+            const cenaCalkowita = (cenaPizzy + cenaDodatkow) * ilosc;
+
+            
+            podsumowanie.innerText = `Twoje zamówienie kosztuje ${cenaCalkowita} zł, dostarczymy je na adres ${adres}.`;
+        }
+    </script>
+
+</body>
+</html>
